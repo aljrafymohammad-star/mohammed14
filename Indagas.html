@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سوقي | Marketplace</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #0f172a;
+    color: white;
+}
+
+header {
+    background: #1e293b;
+    padding: 15px;
+    text-align: center;
+    font-size: 22px;
+}
+
+.container {
+    padding: 20px;
+}
+
+input {
+    padding: 10px;
+    width: 70%;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: #22c55e;
+    color: white;
+    cursor: pointer;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card h3 {
+    margin: 0;
+}
+
+.price {
+    color: #22c55e;
+}
+</style>
+
+</head>
+<body>
+
+<header>🛒 سوقي - منصة بيع وشراء</header>
+
+<div class="container">
+
+    <input type="text" id="search" placeholder="ابحث عن منتج...">
+    <button onclick="searchProduct()">بحث</button>
+
+    <h2>➕ إضافة منتج</h2>
+    <input type="text" id="name" placeholder="اسم المنتج">
+    <input type="number" id="price" placeholder="السعر">
+    <button onclick="addProduct()">إضافة</button>
+
+    <div class="products" id="products"></div>
+
+</div>
+
+<script>
+let products = [
+    {name: "هاتف", price: 200},
+    {name: "لابتوب", price: 800},
+    {name: "دراجة", price: 150}
+];
+
+function displayProducts(list) {
+    let container = document.getElementById("products");
+    container.innerHTML = "";
+
+    list.forEach(p => {
+        container.innerHTML += `
+        <div class="card">
+            <h3>${p.name}</h3>
+            <p class="price">$${p.price}</p>
+        </div>
+        `;
+    });
+}
+
+function addProduct() {
+    let name = document.getElementById("name").value;
+    let price = document.getElementById("price").value;
+
+    if(name && price) {
+        products.push({name, price});
+        displayProducts(products);
+    }
+}
+
+function searchProduct() {
+    let value = document.getElementById("search").value.toLowerCase();
+
+    let filtered = products.filter(p =>
+        p.name.toLowerCase().includes(value)
+    );
+
+    displayProducts(filtered);
+}
+
+// عرض أولي
+displayProducts(products);
+</script>
+
+</body>
+</html>
